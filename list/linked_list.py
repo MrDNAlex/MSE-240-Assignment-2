@@ -1,0 +1,152 @@
+# Copyright 2023, Oliver S. Schneider
+# Copyright 2013, Michael H. Goldwasser
+#
+# Adapted from the Dynamic Array object, which was
+# developed for use with the book:
+#
+#    Data Structures and Algorithms in Python
+#    Michael T. Goodrich, Roberto Tamassia, and Michael H. Goldwasser
+#    John Wiley & Sons, 2013
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+
+class ListNode:
+  """A node in a linked list"""
+
+  def __init__(self, data, next=None):
+    """Constructor"""
+    self.data = data
+    self.next = next
+
+
+class LinkedList:
+  """ LinkedList
+    A simplified List implemented using linked nodes.
+    Uses explicit "get" and "set" functions rather
+    than sequence indexing notation.
+  """
+
+  def __init__(self):
+    """Create an empty list."""
+    # TODO: stub
+    pass
+    
+
+  ###################
+	#    Accessors    #
+	###################
+
+  def length(self) -> int:
+    """Return number of elements stored in the array."""
+    # TODO: stub
+    return -1
+  
+  def contains(self, value, map_to_key=lambda x : x) -> bool:
+    """ contains
+      Returns True if value is in the list, False otherwise
+      
+      map_to_key: an optional mapping function from the stored
+        object type to the key to compare with.
+    """
+    # TODO: stub
+    return False
+
+
+  def find_index_byvalue(self, value, map_to_key=lambda x : x) -> int:
+    """ find_index_byvalue
+      Returns the first index of value, or -1 if not found
+      
+      value: the value to find as an object,
+        or the key to compare to (if using map_to_key)
+
+      map_to_key: an optional mapping function from the stored
+        object type to the key to compare with.
+    """
+    # TODO: stub
+    return -1
+
+  def get(self, k : int) -> object:
+    """Return element at index k."""
+    # TODO: stub
+    return None
+    
+
+  ##################
+	#    Mutators    #
+	##################
+
+  def _get_node_k(self, k):
+    """ Optional private helper function """
+    # TODO: stub
+    return None
+
+  def set(self, k, value):
+    """Set element at index k"""
+    # TODO: stub
+    pass
+
+
+  def append(self, obj):
+    """Add object to end of the array."""
+    # TODO: stub
+    pass
+
+
+
+  def insert(self, k, value):
+    """Insert value at index k, shifting subsequent values rightward."""
+    # NOTE: 0 <= k <= n is okay
+    # TODO: stub
+    pass
+
+
+
+  def remove(self, k : int) -> object:
+    """Remove the value at index k, returning it
+    """
+    # TODO: stub
+    pass
+
+
+
+	#################
+	#    Sorting    #
+	#################
+
+  def _swap(self, i : int, j : int):
+    """_swap
+      Optional private helper function to swap two objects in place.
+      Intended to help with sorting algorithms
+    """
+    # TODO: stub
+    pass
+
+
+
+
+  def sort(self, map_to_key=lambda x : x, descending=False):
+    """ sort
+      Sorts the list in-place using <TODO> algorithm.
+      Default is to sort in ascending order.
+
+      map_to_key: an optional mapping function from the stored
+        object type to the key to sort by with.
+
+      descending: an optional boolean to declare if the sort
+      should be descending rather than ascending.
+    """
+    # TODO: stub
+    pass
+
