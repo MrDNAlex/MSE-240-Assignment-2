@@ -54,12 +54,22 @@ class DodgeballManager:
 
     def isActiveDodger(self, name : str) -> bool:
         """ Returns True if a player named name is an active dodger. """
-        # TODO: complete the function
+        
+        for i in range(self._dodgerList.length()):
+            dodger : DodgeballPlayer = self._dodgerList.get(i)
+            if dodger.get_name() == name:
+                return True
+    
         return False
 
     def isBenchedPlayer(self, name : str) -> bool:
         """ Returns True if a player named name is a benched dodger. """
-        # TODO: complete the function
+        
+        for i in range(self._benchList.length()):
+            benchy : DodgeballPlayer = self._benchList.get(i)
+            if benchy.get_name() == name:
+                return True
+    
         return False
 
 
