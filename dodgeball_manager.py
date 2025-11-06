@@ -30,6 +30,12 @@ class DodgeballManager:
         if len(dodgers) == 0:
             raise ValueError("The dodgers list is Empty")
 
+        for name in dodgers:
+            self._dodgerList.append(DodgeballPlayer(name))
+            
+        for name in throwers:
+            self._throwerList.append(DodgeballPlayer(name))
+
         # TODO: create and append players in respective lists
 
 
