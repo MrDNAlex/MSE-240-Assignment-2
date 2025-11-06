@@ -99,30 +99,32 @@ class DodgeballManager:
         if dodgerName is None or dodgerName.strip().__len__() == 0:
             raise ValueError("Dodger name should not be None or empty")
         
-        # Find the Dodger within the List
-        isDodgerPresent = False
-        scorer : DodgeballPlayer = None
+        # Find the Dodger within the List and Save the reference to it, throw if not present
+        dodgerPlayer : DodgeballPlayer = None
         
         for i in range(self._dodgerList.length()):
             dodger : DodgeballPlayer = self._dodgerList.get(i)
             if dodger.get_name() == dodgerName:
-                isDodgerPresent = True
-                scorer = dodger
+                dodgerPlayer = dodger
+                break
                 
-        if not isDodgerPresent:
+        if dodgerPlayer is None:
             raise ValueError("The Dodger is not Present")
         
-        isThrowerPresent = False
+        # Find the Thrower within the List
+        throwerPlayer : DodgeballPlayer = False
         
         for i in range(self._throwerList.length()):
             thrower : DodgeballPlayer = self._throwerList.get(i)
             if thrower.get_name() == throwerName:
-                isThrowerPresent = True
+                throwerPlayer = thrower
+                break
                 
-        if not isThrowerPresent:
+        if throwerPlayer is None:
             raise ValueError("The Thrower is not Present")
         
-        scorer.increment_score()
+        # Increment the Dodgers Score
+        dodgerPlayer.increment_score()
         
     def hit(self, throwerName : str, dodgerName : str):
         """ hit
@@ -131,6 +133,11 @@ class DodgeballManager:
             throwerName: the name of the successful thrower
             dodgerName: the name of the hit dodger
         """
+        
+        
+        
+        
+        
         # TODO: complete the function
         pass
 
