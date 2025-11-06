@@ -17,6 +17,18 @@ class DodgeballManager:
         self._throwerList = ArrayList()
         self._dodgerList = ArrayList()
         self._benchList = ArrayList()
+        
+        if throwers is None:
+            raise ValueError("The throwers list is None")
+        
+        if dodgers is None:
+            raise ValueError("The dodgers list is None")
+        
+        if len(throwers) == 0:
+            raise ValueError("The throwers list is Empty")
+        
+        if len(dodgers) == 0:
+            raise ValueError("The dodgers list is Empty")
 
         # TODO: create and append players in respective lists
 
