@@ -7,7 +7,6 @@ class DodgeballManager:
     A class to handle the main functionality of a one-sided Dodgeball game
     """
 
-
     def __init__(self, throwers : [str], dodgers : [str]):
         """ Constructor
 
@@ -117,19 +116,48 @@ class DodgeballManager:
 
     def printThrowers(self):
         """Prints the throwers to stdout."""
-        # TODO: Complete the function
-        pass
-
+        
+        if self._throwerList.length() == 0:
+            print("Empty")
+            return
+        
+        throwers = []
+        
+        for i in range(self._throwerList.length()-1):
+            thrower : DodgeballPlayer = self._throwerList.get(i)
+            throwers.append(f"{thrower.get_name()} {thrower.get_score()}")
+            
+        print(", ".join(throwers))
+        
     def printDodgers(self):
         """Prints the dodgers to stdout."""
-        # TODO: Complete the function
-        pass
+
+        if self._dodgerList.length() == 0:
+            print("Empty")
+            return
+        
+        dodgers = []
+        
+        for i in range(self._dodgerList.length()-1):
+            dodger : DodgeballPlayer = self._dodgerList.get(i)
+            dodgers.append(f"{dodger.get_name()} {dodger.get_score()}")
+            
+        print(", ".join(dodgers))
 
     def printBench(self):
         """Prints the benched players to stdout."""
-        # TODO: Complete the function
-        pass
-
+        
+        if self._benchList.length() == 0:
+            print("Empty")
+            return
+        
+        benched = []
+        
+        for i in range(self._benchList.length()-1):
+            benchy : DodgeballPlayer = self._benchList.get(i)
+            benched.append(f"{benchy.get_name()} {benchy.get_score()}")
+            
+        print(", ".join(benched))
 
 
 	##########################
