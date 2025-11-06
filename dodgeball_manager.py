@@ -35,9 +35,6 @@ class DodgeballManager:
         for name in throwers:
             self._throwerList.append(DodgeballPlayer(name))
 
-        # TODO: create and append players in respective lists
-
-
 	###########################
 	#    Boolean Accessors    #
 	###########################
@@ -72,22 +69,17 @@ class DodgeballManager:
     
         return False
 
-
 	#########################
 	#    Count Accessors    #
 	#########################
 
-
     def nBenchedPlayers(self) -> int:
         """Returns the number of benched players."""
-        # TODO: complete the function
-        return -1
+        return self._benchList.length()
 
     def nActiveDodgers(self) -> int:
         """Returns the number of active dodgers."""
-        # TODO: complete the function
-        return -1
-
+        return self._dodgerList.length()
 
 	####################
 	#    Main Logic    #
