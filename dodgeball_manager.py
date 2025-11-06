@@ -41,33 +41,33 @@ class DodgeballManager:
 
     def isThrower(self, name : str) -> bool:
         """ Returns True if a player named name is a thrower. """
+        # Use the Given find index by value function
+        index = self._throwerList.find_index_byvalue(name, lambda thrower: thrower.get_name())
+
+        if index == -1: 
+            return False
         
-        for i in range(self._throwerList.length()):
-            thrower : DodgeballPlayer = self._throwerList.get(i)
-            if thrower.get_name() == name:
-                return True
-    
-        return False
+        return True
 
     def isActiveDodger(self, name : str) -> bool:
         """ Returns True if a player named name is an active dodger. """
+        # Use the Given find index by value function
+        index = self._dodgerList.find_index_byvalue(name, lambda dodger: dodger.get_name())
+
+        if index == -1: 
+            return False
         
-        for i in range(self._dodgerList.length()):
-            dodger : DodgeballPlayer = self._dodgerList.get(i)
-            if dodger.get_name() == name:
-                return True
-    
-        return False
+        return True
 
     def isBenchedPlayer(self, name : str) -> bool:
         """ Returns True if a player named name is a benched dodger. """
+        # Use the Given find index by value function
+        index = self._benchList.find_index_byvalue(name, lambda benchy: benchy.get_name())
+
+        if index == -1: 
+            return False
         
-        for i in range(self._benchList.length()):
-            benchy : DodgeballPlayer = self._benchList.get(i)
-            if benchy.get_name() == name:
-                return True
-    
-        return False
+        return True
 
 	#########################
 	#    Count Accessors    #
@@ -99,32 +99,20 @@ class DodgeballManager:
         if dodgerName is None or dodgerName.strip().__len__() == 0:
             raise ValueError("Dodger name should not be None or empty")
         
-        # Find the Dodger within the List and Save the reference to it, throw if not present
-        dodgerIndex : int = -1
+        # Find the Dodger within the List and Save it's index, raise error if not present
+        dodgerIndex : int = self._dodgerList.find_index_byvalue(dodgerName, lambda dodger: dodger.get_name())
         
-        for i in range(self._dodgerList.length()):
-            dodger : DodgeballPlayer = self._dodgerList.get(i)
-            if dodger.get_name() == dodgerName:
-                dodgerIndex = i
-                break
-                
         if dodgerIndex == -1:
             raise ValueError("The Dodger is not Present")
         
         # Find the Thrower within the List
-        throwerIndex : int = -1
+        throwerIndex : int = self._throwerList.find_index_byvalue(throwerName, lambda thrower: thrower.get_name())
         
-        for i in range(self._throwerList.length()):
-            thrower : DodgeballPlayer = self._throwerList.get(i)
-            if thrower.get_name() == throwerName:
-                throwerIndex = i
-                break
-                
         if throwerIndex == -1:
             raise ValueError("The Thrower is not Present")
         
         # Increment the Dodgers Score
-        self._dodgerList.get(i).increment_score()
+        self._dodgerList.get(dodgerIndex).increment_score()
         
     def hit(self, throwerName : str, dodgerName : str):
         """ hit
@@ -133,7 +121,6 @@ class DodgeballManager:
             throwerName: the name of the successful thrower
             dodgerName: the name of the hit dodger
         """
-        
         # Check if Thrower or Dodger is None or Empty
         if throwerName is None or throwerName.strip().__len__() == 0:
             raise ValueError("Thrower name should not be None or empty")
@@ -141,39 +128,24 @@ class DodgeballManager:
         if dodgerName is None or dodgerName.strip().__len__() == 0:
             raise ValueError("Dodger name should not be None or empty")
         
-        # Find the Dodger within the List and Save the reference to it, throw if not present
-        dodgerPlayer : DodgeballPlayer = None
+        # Find the Dodger within the List and Save it's index, raise error if not present
+        dodgerIndex : int = self._dodgerList.find_index_byvalue(dodgerName, lambda dodger: dodger.get_name())
         
-        for i in range(self._dodgerList.length()):
-            dodger : DodgeballPlayer = self._dodgerList.get(i)
-            if dodger.get_name() == dodgerName:
-                dodgerPlayer = dodger
-                break
-                
-        if dodgerPlayer is None:
+        if dodgerIndex == -1:
             raise ValueError("The Dodger is not Present")
         
         # Find the Thrower within the List
-        throwerPlayer : DodgeballPlayer = False
+        throwerIndex : int = self._throwerList.find_index_byvalue(throwerName, lambda thrower: thrower.get_name())
         
-        for i in range(self._throwerList.length()):
-            thrower : DodgeballPlayer = self._throwerList.get(i)
-            if thrower.get_name() == throwerName:
-                throwerPlayer = thrower
-                break
-                
-        if throwerPlayer is None:
+        if throwerIndex == -1:
             raise ValueError("The Thrower is not Present")
         
         # Increment the Throwers Score
-        throwerPlayer.increment_score()
+        self._throwerList.get(throwerIndex).increment_score()
         
-        self._benchList.append(dodgerPlayer)
-        #self._dodgerList.rem
-        
-        
-        # TODO: complete the function
-        pass
+        # Add the dodger to the bench list and remove it from dodger list
+        self._benchList.append(self._dodgerList.get(dodgerIndex))
+        self._dodgerList.remove(dodgerIndex)
 
     def catchBall(self, throwerName : str, dodgerName : str, benchBackName : str = None):
         """ catchBall
