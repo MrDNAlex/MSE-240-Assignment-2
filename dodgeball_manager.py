@@ -92,9 +92,38 @@ class DodgeballManager:
             throwerName: the name of the thrower
             dodgerName: the name of the successful dodger
         """
-        # TODO: complete the function
-        pass
-
+        # Check if Thrower or Dodger is None or Empty
+        if throwerName is None or throwerName.strip().__len__() == 0:
+            raise ValueError("Thrower name should not be None or empty")
+        
+        if dodgerName is None or dodgerName.strip().__len__() == 0:
+            raise ValueError("Dodger name should not be None or empty")
+        
+        # Find the Dodger within the List
+        isDodgerPresent = False
+        scorer : DodgeballPlayer = None
+        
+        for i in range(self._dodgerList.length()):
+            dodger : DodgeballPlayer = self._dodgerList.get(i)
+            if dodger.get_name() == dodgerName:
+                isDodgerPresent = True
+                scorer = dodger
+                
+        if not isDodgerPresent:
+            raise ValueError("The Dodger is not Present")
+        
+        isThrowerPresent = False
+        
+        for i in range(self._throwerList.length()):
+            thrower : DodgeballPlayer = self._throwerList.get(i)
+            if thrower.get_name() == throwerName:
+                isThrowerPresent = True
+                
+        if not isThrowerPresent:
+            raise ValueError("The Thrower is not Present")
+        
+        scorer.increment_score()
+        
     def hit(self, throwerName : str, dodgerName : str):
         """ hit
             Conducts the main logic for a successful throw.
