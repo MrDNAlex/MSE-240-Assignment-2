@@ -44,7 +44,12 @@ class DodgeballManager:
 
     def isThrower(self, name : str) -> bool:
         """ Returns True if a player named name is a thrower. """
-        # TODO: complete the function
+        
+        for i in range(self._throwerList.length()):
+            thrower : DodgeballPlayer = self._throwerList.get(i)
+            if thrower.get_name() == name:
+                return True
+    
         return False
 
     def isActiveDodger(self, name : str) -> bool:
