@@ -100,6 +100,48 @@ class DodgeballManager:
             raise ValueError("Dodger name should not be None or empty")
         
         # Find the Dodger within the List and Save the reference to it, throw if not present
+        dodgerIndex : int = -1
+        
+        for i in range(self._dodgerList.length()):
+            dodger : DodgeballPlayer = self._dodgerList.get(i)
+            if dodger.get_name() == dodgerName:
+                dodgerIndex = i
+                break
+                
+        if dodgerIndex == -1:
+            raise ValueError("The Dodger is not Present")
+        
+        # Find the Thrower within the List
+        throwerIndex : int = -1
+        
+        for i in range(self._throwerList.length()):
+            thrower : DodgeballPlayer = self._throwerList.get(i)
+            if thrower.get_name() == throwerName:
+                throwerIndex = i
+                break
+                
+        if throwerIndex == -1:
+            raise ValueError("The Thrower is not Present")
+        
+        # Increment the Dodgers Score
+        self._dodgerList.get(i).increment_score()
+        
+    def hit(self, throwerName : str, dodgerName : str):
+        """ hit
+            Conducts the main logic for a successful throw.
+
+            throwerName: the name of the successful thrower
+            dodgerName: the name of the hit dodger
+        """
+        
+        # Check if Thrower or Dodger is None or Empty
+        if throwerName is None or throwerName.strip().__len__() == 0:
+            raise ValueError("Thrower name should not be None or empty")
+        
+        if dodgerName is None or dodgerName.strip().__len__() == 0:
+            raise ValueError("Dodger name should not be None or empty")
+        
+        # Find the Dodger within the List and Save the reference to it, throw if not present
         dodgerPlayer : DodgeballPlayer = None
         
         for i in range(self._dodgerList.length()):
@@ -123,19 +165,11 @@ class DodgeballManager:
         if throwerPlayer is None:
             raise ValueError("The Thrower is not Present")
         
-        # Increment the Dodgers Score
-        dodgerPlayer.increment_score()
+        # Increment the Throwers Score
+        throwerPlayer.increment_score()
         
-    def hit(self, throwerName : str, dodgerName : str):
-        """ hit
-            Conducts the main logic for a successful throw.
-
-            throwerName: the name of the successful thrower
-            dodgerName: the name of the hit dodger
-        """
-        
-        
-        
+        self._benchList.append(dodgerPlayer)
+        #self._dodgerList.rem
         
         
         # TODO: complete the function
