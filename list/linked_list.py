@@ -241,6 +241,8 @@ class LinkedList:
     if head is None or head.next is None:
       return head, head
     
+    # Recursive Case
+    # Cache the pivot value
     pivot_value = map_to_key(head.data)
     
     # Pick the head as the pivot
@@ -251,16 +253,17 @@ class LinkedList:
     equal : (ListNode, ListNode)= (None, None)
     greater : (ListNode, ListNode)= (None, None)
     
+    # Crawl through the current quicksort list
     while current is not None:
       
-      # Cache the next Node
+      # Cache the next Node and isolate the current node
       next_node = current.next
-      
-      # Isolate the current Node
       current.next = None
       
+      # Cache the current nodes value
       value = map_to_key(current.data)
       
+      # Determine which list the current node should be added to
       if value < pivot_value:
         less = self._add_to_sub_list(less, current)
       elif value > pivot_value:
@@ -269,22 +272,20 @@ class LinkedList:
         equal = self._add_to_sub_list(equal, current)
       
       current = next_node
-      
+    
+    # Quicksort the Less Sublist
     if less[0] is not None:
       less = self._quick_sort_nodes(less[0], map_to_key, descending)
 
+    # Quicksort the Greater Sublist
     if greater[0] is not None:
       greater = self._quick_sort_nodes(greater[0], map_to_key, descending)
     
+    # Return head and tail node in descending or ascending order
     if descending:
-      # Combine the Lists in desceding order
-      head_and_tail = self._combine_lists(equal, less)      
-      head, tail = self._combine_lists(greater, head_and_tail)
+      return self._combine_lists(greater, self._combine_lists(equal, less)   )
     else:
-      head_and_tail = self._combine_lists(less,equal)      
-      head, tail = self._combine_lists(head_and_tail, greater)
-    
-    return head, tail
+      return  self._combine_lists(self._combine_lists(less,equal), greater)
       
   def _add_to_sub_list(self, head_and_tail : (ListNode, ListNode), node : ListNode):
     """"""
