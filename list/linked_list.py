@@ -95,8 +95,13 @@ class LinkedList:
 
   def _get_node_k(self, k):
     """ Optional private helper function """
-    # TODO: stub
-    return None
+    
+    current = self._first
+    
+    for i in range(k):
+      current = current.next
+    
+    return current
 
   def set(self, k, value):
     """Set element at index k"""
@@ -104,10 +109,7 @@ class LinkedList:
     if k < 0 or k >= self._length:
       raise IndexError("Index must be positive and smaller than the length of the List")
     
-    current = self._first
-    
-    for i in range(k):
-      current = current.next
+    current = self._get_node_k(k)
     
     current.data = value
 
