@@ -40,9 +40,10 @@ class LinkedList:
 
   def __init__(self):
     """Create an empty list."""
-    # TODO: stub
-    pass
     
+    self._first : ListNode = None
+    self._last : ListNode = None
+    self._length : int = 0
 
   ###################
 	#    Accessors    #
@@ -50,8 +51,7 @@ class LinkedList:
 
   def length(self) -> int:
     """Return number of elements stored in the array."""
-    # TODO: stub
-    return -1
+    return self._length
   
   def contains(self, value, map_to_key=lambda x : x) -> bool:
     """ contains
