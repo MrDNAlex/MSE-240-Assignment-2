@@ -1,8 +1,8 @@
 # run_experiments.pyt
 #
-# Author: 
-# Student ID:
-# Email: 
+# Author: Alexandre Dufresne-Nappert
+# Student ID: 20948586
+# Email: a3dufres@uwaterloo.ca
 #
 # Use this program to run experiments and time methods that you implement
 # Commenting can be light in this file
@@ -11,9 +11,10 @@
 
 import time
 import random
+import matplotlib.pyplot as plt
 from dodgeball_manager import DodgeballManager
 from list.array_list import ArrayList
-from list.linked_list import ArrayList
+from list.linked_list import LinkedList
 
 
 
@@ -50,12 +51,15 @@ def exp1_arraylist_sort():
         print(f"{n}|{d_time_ms}")
          
          
-
-
 # experiment with DodgeballManager "isThrower" method
 def exp2_dm_isThrower():
     SIZE = 10000
     STEP = SIZE // 100 # 100 samples
+    
+    # Initialize Lists to store plotting data
+    steps = []
+    timesThrower = []
+    timesDodger = []
 
     # make a thrower list
     thrower_list = []
@@ -63,24 +67,42 @@ def exp2_dm_isThrower():
         thrower_list.append(str(i))
 
     # create DodgeballManagers
-    dm = DodgeballManager(thrower_list, ["dodger"])
+    dm = DodgeballManager(thrower_list, thrower_list)
 
     # test time for every 10 indices
     #print the header
     print("Index|isThrower Time (ms)")
     for i in range(0,SIZE, STEP):
+        steps.append(i)
+        
         start_time_s = time.time()
         dm.isThrower(str(i))
         end_time_s = time.time()
         d_time_s = end_time_s - start_time_s
         d_time_ms = d_time_s * 1000
+        
+        timesThrower.append(d_time_ms)
         print(f"{i}|{d_time_ms}")
+        
+        start_time_s = time.time()
+        dm.isActiveDodger(str(i))
+        end_time_s = time.time()
+        d_time_s = end_time_s - start_time_s
+        d_time_ms = d_time_s * 1000
+        timesDodger.append(d_time_ms)
 
-
+    plt.plot(steps, timesThrower, 'o-', label="isThrower")
+    plt.plot(steps, timesDodger, 'o-', label="isActiveDodger")
+    plt.xlabel("ArrayList Size")
+    plt.ylabel("Time (ms)")
+    plt.title("Boolean Accessor Time vs ArrayList Size N")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
 
 if __name__ == "__main__":
     # call experiments here
     # comment out when done
 
-    exp1_arraylist_sort()
-    # exp2_dm_isThrower()
+    #exp1_arraylist_sort()
+    exp2_dm_isThrower()
