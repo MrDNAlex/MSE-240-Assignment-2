@@ -262,7 +262,7 @@ class DodgeballManager:
         
         players.sort(lambda player: player.get_score(), True)
         
-        maxScore = players.get(i).get_score()
+        maxScore = players.get(0).get_score()
         scores = []
         
         for i in range(players.length()):
