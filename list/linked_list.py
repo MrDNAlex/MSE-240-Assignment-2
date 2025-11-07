@@ -100,9 +100,16 @@ class LinkedList:
 
   def set(self, k, value):
     """Set element at index k"""
-    # TODO: stub
-    pass
-
+    
+    if k < 0 or k >= self._length:
+      raise IndexError("Index must be positive and smaller than the length of the List")
+    
+    current = self._first
+    
+    for i in range(k):
+      current = current.next
+    
+    current.data = value
 
   def append(self, obj):
     """Add object to end of the array."""
