@@ -167,10 +167,26 @@ class LinkedList:
   def remove(self, k : int) -> object:
     """Remove the value at index k, returning it
     """
-    # TODO: stub
-    pass
-
-
+    
+    if k < 0 or k >= self._length:
+      raise IndexError("Index k must be positive and smaller than the length of the List")
+    
+    self._length -= 1
+    
+    if k == 0:
+      current = self._get_node_k(k)
+      self._first = current.next
+      return current.data
+    elif k == self.length()-1:
+      before = self._get_node_k(k-1)
+      current = before.next
+      self._last = before
+      return current.data
+    else:
+      before = self._get_node_k(k-1)
+      current = before.next
+      before.next = current.next
+      return current.data
 
 	#################
 	#    Sorting    #
