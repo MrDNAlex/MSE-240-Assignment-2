@@ -111,6 +111,12 @@ class LinkedList:
   def _get_node_k(self, k):
     """ Optional private helper function """
     
+    if k == 0:
+      return self._first
+    
+    if k == self.length()-1:
+      return self._last
+    
     current = self._first
     
     for i in range(k):
@@ -171,23 +177,24 @@ class LinkedList:
     if k < 0 or k >= self._length:
       raise IndexError("Index k must be positive and smaller than the length of the List")
     
-    self._length -= 1
-    
     if k == 0:
       current = self._get_node_k(k)
       self._first = current.next
+      self._length -= 1
       return current.data
     elif k == self.length()-1:
       before = self._get_node_k(k-1)
       current = before.next
       self._last = before
+      self._length -= 1
       return current.data
     else:
       before = self._get_node_k(k-1)
       current = before.next
       before.next = current.next
+      self._length -= 1
       return current.data
-
+  
 	#################
 	#    Sorting    #
 	#################
@@ -212,6 +219,103 @@ class LinkedList:
       descending: an optional boolean to declare if the sort
       should be descending rather than ascending.
     """
-    # TODO: stub
-    pass
+    
+    if self.length() <= 1:
+      return
+    
+    head, tail = self._quick_sort_nodes(self._first, map_to_key, descending)
+    self._first = head
+    self._last = tail
+  
+  def _quick_sort_nodes (self, head : ListNode, map_to_key=lambda x : x, descending=False):
+    """Recursive Private Helper function for Quicksort.
+    
+    head : the head ListNode to quick sort
+    
+    key :  
+    
+    Returns:
+      head - head of the quicksort 
+      tail - tail of the quicksort
+    """
+    
+    # Base Case 
+    if head is None or head.next is None:
+      return head, head
+    
+    pivot_value = map_to_key(head.data)
+    
+    # Pick the head as the pivot
+    current = head
+    
+    # Initialize a bunch of 
+    
+    
+    less_head : ListNode = None
+    less_tail : ListNode= None
+    equal_head : ListNode= None
+    equal_tail : ListNode= None
+    greater_head : ListNode= None
+    greater_tail : ListNode= None
+    
+    while current is not None:
+      
+      # Cache the next Node
+      next_node = current.next
+      
+      # Isolate the current Node
+      current.next = None
+      
+      value = map_to_key(current.data)
+      
+      if value < pivot_value:
+        
+        less_head, less_tail = self._add_to_sub_list(less_head, less_tail, current)
+      elif value > pivot_value:
+        greater_head, greater_tail = self._add_to_sub_list(greater_head, greater_tail, current)
+      else:
+        equal_head, equal_tail = self._add_to_sub_list(equal_head, equal_tail, current)
+      
+      current = next_node
+      
+    if less_head is not None:
+      less_head, less_tail = self._quick_sort_nodes(less_head, map_to_key, descending)
 
+    
+    if greater_head is not None:
+      greater_head, greater_tail = self._quick_sort_nodes(greater_head, map_to_key, descending)
+    
+    if descending:
+      # Combine the Lists in desceding order
+      head, tail = self._combine_lists(equal_head, equal_tail, less_head, less_tail)      
+      head, tail = self._combine_lists(greater_head, greater_tail, head, tail)
+    else:
+     head, tail = self._combine_lists(less_head, less_tail, equal_head, equal_tail)      
+     head, tail = self._combine_lists(head, tail, greater_head, greater_tail)
+    
+    return head, tail
+      
+  def _add_to_sub_list(self, head :ListNode, tail : ListNode, node : ListNode):
+    """"""
+    node.next = None
+    if head is None:
+      head = node
+      tail = head
+    else:
+      tail.next = node
+      tail = tail.next  
+      
+    return head, tail
+  
+  def _combine_lists(self, A_head : ListNode, A_tail: ListNode, B_head: ListNode, B_tail: ListNode):
+    
+    if A_head is None:
+      return B_head, B_tail
+    
+    if B_head is None:
+      return A_head, A_tail
+    
+    A_tail.next = B_head
+    
+    return A_head, B_tail
+  
