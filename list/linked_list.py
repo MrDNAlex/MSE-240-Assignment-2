@@ -64,8 +64,9 @@ class LinkedList:
     current = self._first
     
     while (current is not None):
-      if map_to_key(current.value) == value:
+      if map_to_key(current.data) == value:
         return True
+      
       current = current.next
       
     return False
@@ -80,7 +81,16 @@ class LinkedList:
       map_to_key: an optional mapping function from the stored
         object type to the key to compare with.
     """
-    # TODO: stub
+    
+    index = 0
+    current = self._first
+    
+    while (current is not None):
+      if map_to_key(current.data) == value:
+        return index
+      current = current.next
+      index += 1
+      
     return -1
 
   def get(self, k : int) -> object:
