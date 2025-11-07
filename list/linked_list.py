@@ -41,6 +41,7 @@ class LinkedList:
   def __init__(self):
     """Create an empty list."""
     
+    # Cache the first and last node and length of the list
     self._first : ListNode = None
     self._last : ListNode = None
     self._length : int = 0
@@ -60,9 +61,14 @@ class LinkedList:
       map_to_key: an optional mapping function from the stored
         object type to the key to compare with.
     """
-    # TODO: stub
+    current = self._first
+    
+    while (current is not None):
+      if map_to_key(current.value) == value:
+        return True
+      current = current.next
+      
     return False
-
 
   def find_index_byvalue(self, value, map_to_key=lambda x : x) -> int:
     """ find_index_byvalue
@@ -100,11 +106,17 @@ class LinkedList:
 
   def append(self, obj):
     """Add object to end of the array."""
-    # TODO: stub
-    pass
-
-
-
+    new_node = ListNode(obj)
+    
+    if self._first is None:
+      self._first = new_node
+      self._last = new_node
+    else:
+      self._last.next= new_node
+      self._last = new_node
+    
+    self._length += 1
+    
   def insert(self, k, value):
     """Insert value at index k, shifting subsequent values rightward."""
     # NOTE: 0 <= k <= n is okay
