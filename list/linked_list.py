@@ -122,7 +122,7 @@ class LinkedList:
     """Set element at index k"""
     
     if k < 0 or k >= self._length:
-      raise IndexError("Index must be positive and smaller than the length of the List")
+      raise IndexError("Index k must be positive and smaller than the length of the List")
     
     current = self._get_node_k(k)
     
@@ -143,12 +143,27 @@ class LinkedList:
     
   def insert(self, k, value):
     """Insert value at index k, shifting subsequent values rightward."""
-    # NOTE: 0 <= k <= n is okay
-    # TODO: stub
-    pass
-
-
-
+    
+    if k < 0 or k > self._length:
+      raise IndexError("Index k must be positive and smaller than the length of the List")
+    
+    new_node = ListNode(value)
+    
+    if k == 0:
+      new_node.next = self._first
+      self._first = new_node
+      if self.length() == 0:
+        self._last = new_node
+    elif k == self.length():
+      self._last.next = new_node
+      self._last = new_node
+    else:
+      current = self._get_node_k(k - 1)
+      new_node.next = current.next
+      current.next = new_node
+      
+    self._length += 1
+    
   def remove(self, k : int) -> object:
     """Remove the value at index k, returning it
     """
