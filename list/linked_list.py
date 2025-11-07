@@ -142,11 +142,9 @@ class LinkedList:
       Optional private helper function to swap two objects in place.
       Intended to help with sorting algorithms
     """
-    # TODO: stub
-    pass
-
-
-
+    temporary = self.get(i)
+    self.set(i, self.get(j))
+    self.set(j, temporary)
 
   def sort(self, map_to_key=lambda x : x, descending=False):
     """ sort
