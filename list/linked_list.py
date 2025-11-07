@@ -30,7 +30,6 @@ class ListNode:
     self.data = data
     self.next = next
 
-
 class LinkedList:
   """ LinkedList
     A simplified List implemented using linked nodes.
@@ -103,7 +102,6 @@ class LinkedList:
     
     return current.data
     
-
   ##################
 	#    Mutators    #
 	##################
@@ -248,15 +246,10 @@ class LinkedList:
     # Pick the head as the pivot
     current = head
     
-    # Initialize a bunch of 
-    
-    
-    less_head : ListNode = None
-    less_tail : ListNode= None
-    equal_head : ListNode= None
-    equal_tail : ListNode= None
-    greater_head : ListNode= None
-    greater_tail : ListNode= None
+    # Initialize "sub lists" of nodes made up of tupples
+    less : (ListNode, ListNode)= (None, None)
+    equal : (ListNode, ListNode)= (None, None)
+    greater : (ListNode, ListNode)= (None, None)
     
     while current is not None:
       
@@ -269,34 +262,33 @@ class LinkedList:
       value = map_to_key(current.data)
       
       if value < pivot_value:
-        
-        less_head, less_tail = self._add_to_sub_list(less_head, less_tail, current)
+        less = self._add_to_sub_list(less, current)
       elif value > pivot_value:
-        greater_head, greater_tail = self._add_to_sub_list(greater_head, greater_tail, current)
+        greater = self._add_to_sub_list(greater, current)
       else:
-        equal_head, equal_tail = self._add_to_sub_list(equal_head, equal_tail, current)
+        equal = self._add_to_sub_list(equal, current)
       
       current = next_node
       
-    if less_head is not None:
-      less_head, less_tail = self._quick_sort_nodes(less_head, map_to_key, descending)
+    if less[0] is not None:
+      less = self._quick_sort_nodes(less[0], map_to_key, descending)
 
-    
-    if greater_head is not None:
-      greater_head, greater_tail = self._quick_sort_nodes(greater_head, map_to_key, descending)
+    if greater[0] is not None:
+      greater = self._quick_sort_nodes(greater[0], map_to_key, descending)
     
     if descending:
       # Combine the Lists in desceding order
-      head, tail = self._combine_lists(equal_head, equal_tail, less_head, less_tail)      
-      head, tail = self._combine_lists(greater_head, greater_tail, head, tail)
+      head_and_tail = self._combine_lists(equal, less)      
+      head, tail = self._combine_lists(greater, head_and_tail)
     else:
-     head, tail = self._combine_lists(less_head, less_tail, equal_head, equal_tail)      
-     head, tail = self._combine_lists(head, tail, greater_head, greater_tail)
+      head_and_tail = self._combine_lists(less,equal)      
+      head, tail = self._combine_lists(head_and_tail, greater)
     
     return head, tail
       
-  def _add_to_sub_list(self, head :ListNode, tail : ListNode, node : ListNode):
+  def _add_to_sub_list(self, head_and_tail : (ListNode, ListNode), node : ListNode):
     """"""
+    head, tail = head_and_tail
     node.next = None
     if head is None:
       head = node
@@ -307,7 +299,10 @@ class LinkedList:
       
     return head, tail
   
-  def _combine_lists(self, A_head : ListNode, A_tail: ListNode, B_head: ListNode, B_tail: ListNode):
+  def _combine_lists(self, A : (ListNode, ListNode), B : (ListNode, ListNode)):
+    
+    A_head, A_tail = A
+    B_head, B_tail = B
     
     if A_head is None:
       return B_head, B_tail
