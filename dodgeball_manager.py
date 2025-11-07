@@ -1,6 +1,11 @@
 from list.array_list import ArrayList
 from dodgeball_player import DodgeballPlayer, name_map, score_map
 
+# Alexandre Dufresne-Nappert
+# 20948586
+# Assignment 2 : Dodgeball Manager
+# Nov 06 2025
+# Description
 
 class DodgeballManager:
     """ DodgeballManager
