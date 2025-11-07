@@ -260,7 +260,7 @@ class DodgeballManager:
         for i in range(self._benchList.length()):
             players.append(self._benchList.get(i))
         
-        players.sort(lambda player: player.get_score())
+        players.sort(lambda player: player.get_score(), True)
         
         scores = []
         
@@ -283,7 +283,7 @@ class DodgeballManager:
         for i in range(self._benchList.length()):
             players.append(self._benchList.get(i))
         
-        players.sort(lambda player: player.get_score())
+        players.sort(lambda player: player.get_score(), True)
         
         for i in range(players.length()):
             player : DodgeballPlayer = players.get(i)
