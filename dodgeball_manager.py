@@ -156,9 +156,43 @@ class DodgeballManager:
             dodgerName: the name of the dodger who caught the ball
             benchBackName: the optional name of the dodger who caught the ball
         """
-        # TODO: Complete the function
-        pass
-
+        # Check if Thrower or Dodger is None or Empty
+        if throwerName is None or throwerName.strip().__len__() == 0:
+            raise ValueError("Thrower name should not be None or empty")
+        
+        if dodgerName is None or dodgerName.strip().__len__() == 0:
+            raise ValueError("Dodger name should not be None or empty")
+        
+        # Check if benchy name is empty only if the name is not None
+        if benchBackName is not None:
+            if benchBackName.strip().__len__() == 0:
+                raise ValueError("Benchy name should not be None or empty")
+        
+        # Find the Dodger within the List and Save it's index, raise error if not present
+        dodgerIndex : int = self._dodgerList.find_index_byvalue(dodgerName, lambda dodger: dodger.get_name())
+        
+        if dodgerIndex == -1:
+            raise ValueError("The Dodger is not Present in the list")
+        
+        # Find the Thrower within the List
+        throwerIndex : int = self._throwerList.find_index_byvalue(throwerName, lambda thrower: thrower.get_name())
+        
+        if throwerIndex == -1:
+            raise ValueError("The Thrower is not Present in the list")
+        
+        # Find the Thrower within the List
+        benchyIndex : int = self._benchList.find_index_byvalue(benchBackName, lambda benchy: benchy.get_name())
+        
+        if benchyIndex == -1 and benchBackName is not None:
+            raise ValueError("The Benchy is not Present in the list")
+        
+        # Increase catchers score and add the player back to dodgers after the catcher
+        self._dodgerList.get(dodgerIndex).increment_score()
+        
+        if benchyIndex != -1 and benchBackName is not None:
+            self._dodgerList.insert(dodgerIndex + 1,self._benchList.get(benchyIndex))
+            self._benchList.remove(benchyIndex)
+        
 	#######################
 	#    Main Printing    #
 	#######################
@@ -172,7 +206,7 @@ class DodgeballManager:
         
         throwers = []
         
-        for i in range(self._throwerList.length()-1):
+        for i in range(self._throwerList.length()):
             thrower : DodgeballPlayer = self._throwerList.get(i)
             throwers.append(f"{thrower.get_name()} {thrower.get_score()}")
             
@@ -187,7 +221,7 @@ class DodgeballManager:
         
         dodgers = []
         
-        for i in range(self._dodgerList.length()-1):
+        for i in range(self._dodgerList.length()):
             dodger : DodgeballPlayer = self._dodgerList.get(i)
             dodgers.append(f"{dodger.get_name()} {dodger.get_score()}")
             
@@ -202,7 +236,7 @@ class DodgeballManager:
         
         benched = []
         
-        for i in range(self._benchList.length()-1):
+        for i in range(self._benchList.length()):
             benchy : DodgeballPlayer = self._benchList.get(i)
             benched.append(f"{benchy.get_name()} {benchy.get_score()}")
             
@@ -214,11 +248,44 @@ class DodgeballManager:
 	##########################
     def printMVP(self):
         """Prints out the MVP(s) like a standard list (with scores)."""
-        pass
-
+        
+        players = ArrayList()
+        
+        for i in range(self._throwerList.length()):
+            players.append(self._throwerList.get(i))
+            
+        for i in range(self._dodgerList.length()):
+            players.append(self._dodgerList.get(i))
+            
+        for i in range(self._benchList.length()):
+            players.append(self._benchList.get(i))
+        
+        players.sort(lambda player: player.get_score())
+        
+        scores = []
+        
+        for i in range(players.length()):
+            player : DodgeballPlayer = players.get(i)
+            scores.append(f"{player.get_name()} {player.get_score()}")
+            
+        print(", ".join(scores))
 
     def printSortedScores(self):
         """Prints out the sorted scores from highest to lowest, one on each line."""
-        # TODO: complete the function
-        pass
+        players = ArrayList()
+        
+        for i in range(self._throwerList.length()):
+            players.append(self._throwerList.get(i))
+            
+        for i in range(self._dodgerList.length()):
+            players.append(self._dodgerList.get(i))
+            
+        for i in range(self._benchList.length()):
+            players.append(self._benchList.get(i))
+        
+        players.sort(lambda player: player.get_score())
+        
+        for i in range(players.length()):
+            player : DodgeballPlayer = players.get(i)
+            print(f"{player.get_name()} {player.get_score()}")
         
