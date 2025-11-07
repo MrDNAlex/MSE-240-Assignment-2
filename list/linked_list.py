@@ -85,8 +85,13 @@ class LinkedList:
 
   def get(self, k : int) -> object:
     """Return element at index k."""
-    # TODO: stub
-    return None
+
+    if k < 0 or k >= self._length:
+      raise IndexError("Index must be positive and smaller than the length of the List")
+    
+    current = self._get_node_k(k)
+    
+    return current.data
     
 
   ##################
