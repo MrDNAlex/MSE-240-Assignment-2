@@ -7,13 +7,14 @@ from dodgeball_player import DodgeballPlayer, name_map, score_map
 # Nov 06 2025
 # Description
 
+
 class DodgeballManager:
-    """ DodgeballManager
+    """DodgeballManager
     A class to handle the main functionality of a one-sided Dodgeball game
     """
 
-    def __init__(self, throwers : [str], dodgers : [str]):
-        """ Constructor
+    def __init__(self, throwers: [str], dodgers: [str]):
+        """Constructor
 
         throwers: a Python list of thrower names (strings)
         dodgers: a Python list of dodger names (strings)
@@ -21,62 +22,68 @@ class DodgeballManager:
         self._throwerList = ArrayList()
         self._dodgerList = ArrayList()
         self._benchList = ArrayList()
-        
+
         if throwers is None:
             raise ValueError("The throwers list is None")
-        
+
         if dodgers is None:
             raise ValueError("The dodgers list is None")
-        
+
         if len(throwers) == 0:
             raise ValueError("The throwers list is Empty")
-        
+
         if len(dodgers) == 0:
             raise ValueError("The dodgers list is Empty")
 
         for name in dodgers:
             self._dodgerList.append(DodgeballPlayer(name))
-            
+
         for name in throwers:
             self._throwerList.append(DodgeballPlayer(name))
 
-	###########################
-	#    Boolean Accessors    #
-	###########################
+    ###########################
+    #    Boolean Accessors    #
+    ###########################
 
-    def isThrower(self, name : str) -> bool:
-        """ Returns True if a player named name is a thrower. """
+    def isThrower(self, name: str) -> bool:
+        """Returns True if a player named name is a thrower."""
         # Use the Given find index by value function
-        index = self._throwerList.find_index_byvalue(name, lambda thrower: thrower.get_name())
+        index = self._throwerList.find_index_byvalue(
+            name, lambda thrower: thrower.get_name()
+        )
 
-        if index == -1: 
+        if index == -1:
             return False
-        
+
         return True
 
-    def isActiveDodger(self, name : str) -> bool:
-        """ Returns True if a player named name is an active dodger. """
+    def isActiveDodger(self, name: str) -> bool:
+        """Returns True if a player named name is an active dodger."""
         # Use the Given find index by value function
-        index = self._dodgerList.find_index_byvalue(name, lambda dodger: dodger.get_name())
+        index = self._dodgerList.find_index_byvalue(
+            name, lambda dodger: dodger.get_name()
+        )
 
-        if index == -1: 
+        if index == -1:
             return False
-        
+
         return True
 
-    def isBenchedPlayer(self, name : str) -> bool:
-        """ Returns True if a player named name is a benched dodger. """
+    def isBenchedPlayer(self, name: str) -> bool:
+        """Returns True if a player named name is a benched dodger."""
         # Use the Given find index by value function
-        index = self._benchList.find_index_byvalue(name, lambda benchy: benchy.get_name())
+        index = self._benchList.find_index_byvalue(
+            name, lambda benchy: benchy.get_name()
+        )
 
-        if index == -1: 
+        if index == -1:
             return False
-        
+
         return True
 
-	#########################
-	#    Count Accessors    #
-	#########################
+    #########################
+    #    Count Accessors    #
+    #########################
 
     def nBenchedPlayers(self) -> int:
         """Returns the number of benched players."""
@@ -86,213 +93,225 @@ class DodgeballManager:
         """Returns the number of active dodgers."""
         return self._dodgerList.length()
 
-	####################
-	#    Main Logic    #
-	####################
+    ####################
+    #    Main Logic    #
+    ####################
 
-    def dodge(self, throwerName : str, dodgerName : str):
-        """ dodge
-            Conducts the main logic for a dodged throw.
+    def dodge(self, throwerName: str, dodgerName: str):
+        """dodge
+        Conducts the main logic for a dodged throw.
 
-            throwerName: the name of the thrower
-            dodgerName: the name of the successful dodger
+        throwerName: the name of the thrower
+        dodgerName: the name of the successful dodger
         """
         # Check if Thrower or Dodger is None or Empty
         if throwerName is None or throwerName.strip().__len__() == 0:
             raise ValueError("Thrower name should not be None or empty")
-        
+
         if dodgerName is None or dodgerName.strip().__len__() == 0:
             raise ValueError("Dodger name should not be None or empty")
-        
+
         # Find the Dodger within the List and Save it's index, raise error if not present
-        dodgerIndex : int = self._dodgerList.find_index_byvalue(dodgerName, lambda dodger: dodger.get_name())
-        
+        dodgerIndex: int = self._dodgerList.find_index_byvalue(
+            dodgerName, lambda dodger: dodger.get_name()
+        )
+
         if dodgerIndex == -1:
             raise ValueError("The Dodger is not Present")
-        
+
         # Find the Thrower within the List
-        throwerIndex : int = self._throwerList.find_index_byvalue(throwerName, lambda thrower: thrower.get_name())
-        
+        throwerIndex: int = self._throwerList.find_index_byvalue(
+            throwerName, lambda thrower: thrower.get_name()
+        )
+
         if throwerIndex == -1:
             raise ValueError("The Thrower is not Present")
-        
+
         # Increment the Dodgers Score
         self._dodgerList.get(dodgerIndex).increment_score()
-        
-    def hit(self, throwerName : str, dodgerName : str):
-        """ hit
-            Conducts the main logic for a successful throw.
 
-            throwerName: the name of the successful thrower
-            dodgerName: the name of the hit dodger
+    def hit(self, throwerName: str, dodgerName: str):
+        """hit
+        Conducts the main logic for a successful throw.
+
+        throwerName: the name of the successful thrower
+        dodgerName: the name of the hit dodger
         """
         # Check if Thrower or Dodger is None or Empty
         if throwerName is None or throwerName.strip().__len__() == 0:
             raise ValueError("Thrower name should not be None or empty")
-        
+
         if dodgerName is None or dodgerName.strip().__len__() == 0:
             raise ValueError("Dodger name should not be None or empty")
-        
+
         # Find the Dodger within the List and Save it's index, raise error if not present
-        dodgerIndex : int = self._dodgerList.find_index_byvalue(dodgerName, lambda dodger: dodger.get_name())
-        
+        dodgerIndex: int = self._dodgerList.find_index_byvalue(
+            dodgerName, lambda dodger: dodger.get_name()
+        )
+
         if dodgerIndex == -1:
             raise ValueError("The Dodger is not Present")
-        
+
         # Find the Thrower within the List
-        throwerIndex : int = self._throwerList.find_index_byvalue(throwerName, lambda thrower: thrower.get_name())
-        
+        throwerIndex: int = self._throwerList.find_index_byvalue(
+            throwerName, lambda thrower: thrower.get_name()
+        )
+
         if throwerIndex == -1:
             raise ValueError("The Thrower is not Present")
-        
+
         # Increment the Throwers Score
         self._throwerList.get(throwerIndex).increment_score()
-        
+
         # Add the dodger to the bench list and remove it from dodger list
         self._benchList.append(self._dodgerList.get(dodgerIndex))
         self._dodgerList.remove(dodgerIndex)
 
-    def catchBall(self, throwerName : str, dodgerName : str, benchBackName : str = None):
-        """ catchBall
-            Conducts the main logic for a caught ball,
-            which brings a player back from the bench.
+    def catchBall(self, throwerName: str, dodgerName: str, benchBackName: str = None):
+        """catchBall
+        Conducts the main logic for a caught ball,
+        which brings a player back from the bench.
 
-            throwerName: the name of the thrower
-            dodgerName: the name of the dodger who caught the ball
-            benchBackName: the optional name of the dodger who caught the ball
+        throwerName: the name of the thrower
+        dodgerName: the name of the dodger who caught the ball
+        benchBackName: the optional name of the dodger who caught the ball
         """
         # Check if Thrower or Dodger is None or Empty
         if throwerName is None or throwerName.strip().__len__() == 0:
             raise ValueError("Thrower name should not be None or empty")
-        
+
         if dodgerName is None or dodgerName.strip().__len__() == 0:
             raise ValueError("Dodger name should not be None or empty")
-        
+
         # Check if benchy name is empty only if the name is not None
         if benchBackName is not None:
             if benchBackName.strip().__len__() == 0:
                 raise ValueError("Benchy name should not be None or empty")
-        
+
         # Find the Dodger within the List and Save it's index, raise error if not present
-        dodgerIndex : int = self._dodgerList.find_index_byvalue(dodgerName, lambda dodger: dodger.get_name())
-        
+        dodgerIndex: int = self._dodgerList.find_index_byvalue(
+            dodgerName, lambda dodger: dodger.get_name()
+        )
+
         if dodgerIndex == -1:
             raise ValueError("The Dodger is not Present in the list")
-        
+
         # Find the Thrower within the List
-        throwerIndex : int = self._throwerList.find_index_byvalue(throwerName, lambda thrower: thrower.get_name())
-        
+        throwerIndex: int = self._throwerList.find_index_byvalue(
+            throwerName, lambda thrower: thrower.get_name()
+        )
+
         if throwerIndex == -1:
             raise ValueError("The Thrower is not Present in the list")
-        
+
         # Find the Thrower within the List
-        benchyIndex : int = self._benchList.find_index_byvalue(benchBackName, lambda benchy: benchy.get_name())
-        
+        benchyIndex: int = self._benchList.find_index_byvalue(
+            benchBackName, lambda benchy: benchy.get_name()
+        )
+
         if benchyIndex == -1 and benchBackName is not None:
             raise ValueError("The Benchy is not Present in the list")
-        
+
         # Increase catchers score and add the player back to dodgers after the catcher
         self._dodgerList.get(dodgerIndex).increment_score()
-        
+
         if benchyIndex != -1 and benchBackName is not None:
-            self._dodgerList.insert(dodgerIndex + 1,self._benchList.get(benchyIndex))
+            self._dodgerList.insert(dodgerIndex + 1, self._benchList.get(benchyIndex))
             self._benchList.remove(benchyIndex)
-        
-	#######################
-	#    Main Printing    #
-	#######################
+
+    #######################
+    #    Main Printing    #
+    #######################
 
     def printThrowers(self):
         """Prints the throwers to stdout."""
-        
+
         if self._throwerList.length() == 0:
             print("Empty")
             return
-        
+
         throwers = []
-        
+
         for i in range(self._throwerList.length()):
-            thrower : DodgeballPlayer = self._throwerList.get(i)
+            thrower: DodgeballPlayer = self._throwerList.get(i)
             throwers.append(f"{thrower.get_name()} {thrower.get_score()}")
-            
+
         print(", ".join(throwers))
-        
+
     def printDodgers(self):
         """Prints the dodgers to stdout."""
 
         if self._dodgerList.length() == 0:
             print("Empty")
             return
-        
+
         dodgers = []
-        
+
         for i in range(self._dodgerList.length()):
-            dodger : DodgeballPlayer = self._dodgerList.get(i)
+            dodger: DodgeballPlayer = self._dodgerList.get(i)
             dodgers.append(f"{dodger.get_name()} {dodger.get_score()}")
-            
+
         print(", ".join(dodgers))
 
     def printBench(self):
         """Prints the benched players to stdout."""
-        
+
         if self._benchList.length() == 0:
             print("Empty")
             return
-        
+
         benched = []
-        
+
         for i in range(self._benchList.length()):
-            benchy : DodgeballPlayer = self._benchList.get(i)
+            benchy: DodgeballPlayer = self._benchList.get(i)
             benched.append(f"{benchy.get_name()} {benchy.get_score()}")
-            
+
         print(", ".join(benched))
 
-
-	##########################
-	#    Complex Printing    #
-	##########################
+    ##########################
+    #    Complex Printing    #
+    ##########################
     def printMVP(self):
         """Prints out the MVP(s) like a standard list (with scores)."""
-        
+
         players = ArrayList()
-        
+
         for i in range(self._throwerList.length()):
             players.append(self._throwerList.get(i))
-            
+
         for i in range(self._dodgerList.length()):
             players.append(self._dodgerList.get(i))
-            
+
         for i in range(self._benchList.length()):
             players.append(self._benchList.get(i))
-        
+
         players.sort(lambda player: player.get_score(), True)
-        
+
         maxScore = players.get(0).get_score()
         scores = []
-        
+
         for i in range(players.length()):
-            player : DodgeballPlayer = players.get(i)
+            player: DodgeballPlayer = players.get(i)
             if player.get_score() == maxScore:
                 scores.append(f"{player.get_name()} {player.get_score()}")
-            
+
         print(", ".join(scores))
 
     def printSortedScores(self):
         """Prints out the sorted scores from highest to lowest, one on each line."""
         players = ArrayList()
-        
+
         for i in range(self._throwerList.length()):
             players.append(self._throwerList.get(i))
-            
+
         for i in range(self._dodgerList.length()):
             players.append(self._dodgerList.get(i))
-            
+
         for i in range(self._benchList.length()):
             players.append(self._benchList.get(i))
-        
+
         players.sort(lambda player: player.get_score(), True)
-        
+
         for i in range(players.length()):
-            player : DodgeballPlayer = players.get(i)
+            player: DodgeballPlayer = players.get(i)
             print(f"{player.get_name()} {player.get_score()}")
-        
