@@ -275,6 +275,65 @@ def exp5_dm_mainPrinting():
     plt.legend()
     plt.grid(True)
     plt.show()
+    
+def exp6_dm_complexPrinting():
+    SIZE = 1000
+    STEP = SIZE // 100 # 100 samples
+    
+    # Initialize Lists to store plotting data
+    steps = []
+    timesMVP = []
+    timesSorted = []
+
+    # test time for every 10 indices
+    #print the header
+    print("Index|MainPrinting Time (ms)")
+    for i in range(2,SIZE, STEP):
+        # make a thrower list
+        thrower_list = []
+        dodger_list = []
+        for i in range(0,i):
+            thrower_list.append(str(i))
+            dodger_list.append(str(SIZE+i))
+        
+        dm = DodgeballManager(thrower_list, dodger_list)
+        
+        for j in range(2, i):
+            for k in range(0, random.randint(0, 15)):
+                #print("AssigningScore")
+                dm.dodge(str(j), str(SIZE+j))
+                dm.hit(str(j), str(SIZE+j-1))
+                dm.catchBall(str(j), str(SIZE+j-2), str(SIZE+j-1))
+        
+        steps.append(i)
+        
+        start_time_s = time.time()
+        dm.printMVP()
+        end_time_s = time.time()
+        d_time_s = end_time_s - start_time_s
+        d_time_ms = d_time_s * 1000
+        
+        timesMVP.append(d_time_ms)
+        print(f"{i}|{d_time_ms}")
+        
+        start_time_s = time.time()
+        dm.printSortedScores()
+        end_time_s = time.time()
+        d_time_s = end_time_s - start_time_s
+        d_time_ms = d_time_s * 1000
+        
+        timesSorted.append(d_time_ms)
+        print(f"{i}|{d_time_ms}")
+        
+
+    plt.plot(steps, timesMVP, 'o-', label="printMVP")
+    plt.plot(steps, timesSorted, 'o-', label="printSortedScores")
+    plt.xlabel("ArrayList Size")
+    plt.ylabel("Time (ms)")
+    plt.title("Complex Printing Time vs ArrayList Size N")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
 
 if __name__ == "__main__":
     # call experiments here
@@ -284,4 +343,5 @@ if __name__ == "__main__":
     #exp2_dm_boolAccessors()
     #exp3_dm_countAccessors()
     #exp4_dm_mainLogic()
-    exp5_dm_mainPrinting()
+    #exp5_dm_mainPrinting()
+    exp6_dm_complexPrinting()
