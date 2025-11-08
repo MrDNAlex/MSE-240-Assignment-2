@@ -63,11 +63,13 @@ def exp2_dm_boolAccessors():
 
     # make a thrower list
     thrower_list = []
+    dodger_list = []
     for i in range(0,SIZE):
         thrower_list.append(str(i))
+        dodger_list.append(str(i))
 
     # create DodgeballManagers
-    dm = DodgeballManager(thrower_list, thrower_list)
+    dm = DodgeballManager(thrower_list, dodger_list)
 
     # test time for every 10 indices
     #print the header
@@ -107,14 +109,17 @@ def exp3_dm_countAccessors():
     # Initialize Lists to store plotting data
     steps = []
     timesnActive = []
+    timesnBenched = []
 
     # make a thrower list
     thrower_list = []
+    dodger_list = []
     for i in range(0,SIZE):
         thrower_list.append(str(i))
+        dodger_list.append(str(i))
 
     # create DodgeballManagers
-    dm = DodgeballManager(thrower_list, thrower_list)
+    dm = DodgeballManager(thrower_list, dodger_list)
 
     # test time for every 10 indices
     #print the header
@@ -130,14 +135,24 @@ def exp3_dm_countAccessors():
         
         timesnActive.append(d_time_ms)
         print(f"{i}|{d_time_ms}")
+        
+        start_time_s = time.time()
+        dm.nBenchedPlayers()
+        end_time_s = time.time()
+        d_time_s = end_time_s - start_time_s
+        d_time_ms = d_time_s * 1000
+        
+        timesnBenched.append(d_time_ms)
 
     plt.plot(steps, timesnActive, 'o-', label="nActiveDodgers")
+    plt.plot(steps, timesnBenched, 'o-', label="nBenchedPlayers")
     plt.xlabel("ArrayList Size")
     plt.ylabel("Time (ms)")
     plt.title("Count Accessors Time vs ArrayList Size N")
     plt.legend()
     plt.grid(True)
     plt.show()
+
 
 if __name__ == "__main__":
     # call experiments here
