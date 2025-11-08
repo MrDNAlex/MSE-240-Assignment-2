@@ -5,7 +5,11 @@ from dodgeball_player import DodgeballPlayer, name_map, score_map
 # 20948586
 # Assignment 2 : Dodgeball Manager
 # Nov 06 2025
-# Description
+# My Implementation of the DodgeBall Manager class for Assignment 2
+# You can use this class to initialize a new DodgeBall Manager combined with the dodgeball_main.py file
+# to simulate a dodgeball game through the terminal
+# This class performs the basic mechanics of the custom dodgeball game and 
+# exposes custom printing methods to display the games status
 
 
 class DodgeballManager:

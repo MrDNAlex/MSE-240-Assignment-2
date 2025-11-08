@@ -8,16 +8,12 @@
 # Commenting can be light in this file
 # Based on code by Oliver Schneider
 
-
 import time
 import random
 import matplotlib.pyplot as plt
 from dodgeball_manager import DodgeballManager
 from list.array_list import ArrayList
 from list.linked_list import LinkedList
-
-
-
 
 # Sorting experiments
 def exp1_arraylist_sort():

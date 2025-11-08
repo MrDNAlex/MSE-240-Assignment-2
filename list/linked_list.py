@@ -21,6 +21,16 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+# Alexandre Dufresne-Nappert
+# 20948586
+# Assignment 2 : Dodgeball Manager
+# Nov 07 2025
+# My Implementation of the LinkedList class for Assignment 2
+# You can use this class as a substitution for the ArrayList in different programs or for the DodgeballManager
+# class, it provides some time complexity improvements for certain operations, while having
+# tradeoffs for others.
+# You can use the LinkedLists Sort function to have a quicker Sort using QuickSort for
+# more efficient functionality
 
 class ListNode:
     """A node in a linked list"""
