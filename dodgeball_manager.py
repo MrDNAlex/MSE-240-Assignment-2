@@ -283,6 +283,7 @@ class DodgeballManager:
     def printMVP(self):
         """Prints out the MVP(s) like a standard list (with scores)."""
 
+        # Add all Players to 1 Array List
         players = ArrayList()
 
         for i in range(self._throwerList.length()):
@@ -294,17 +295,31 @@ class DodgeballManager:
         for i in range(self._benchList.length()):
             players.append(self._benchList.get(i))
 
+        # Sort the List
         players.sort(lambda player: player.get_score(), True)
 
+        # Get Max Score and Start List
         maxScore = players.get(0).get_score()
-        scores = []
+        maxScorers = ArrayList()
 
+        # Get MVP Scorers
         for i in range(players.length()):
             player: DodgeballPlayer = players.get(i)
             if player.get_score() == maxScore:
-                scores.append(f"{player.get_name()} {player.get_score()}")
+                maxScorers.append(player)
+        
+        # Create Print List
+        mvpPrint =""
+        
+        for i in range(maxScorers.length()-1):
+            player: DodgeballPlayer = maxScorers.get(i)
+            mvpPrint += f"{player.get_name()} {player.get_score()}"
 
-        print(", ".join(scores))
+        lastMVP : DodgeballPlayer = maxScorers.get(maxScorers.length() - 1)
+        mvpPrint += f"{lastMVP.get_name()} {lastMVP.get_score()}"
+
+        # Print the List
+        print(mvpPrint)
 
     def printSortedScores(self):
         """Prints out the sorted scores from highest to lowest, one on each line."""
