@@ -230,13 +230,16 @@ class DodgeballManager:
             print("Empty")
             return
 
-        throwers = []
-
-        for i in range(self._throwerList.length()):
+        throwerPrint = ""
+        
+        for i in range(self._throwerList.length() - 1):
             thrower: DodgeballPlayer = self._throwerList.get(i)
-            throwers.append(f"{thrower.get_name()} {thrower.get_score()}")
-
-        print(", ".join(throwers))
+            throwerPrint += f"{thrower.get_name()} {thrower.get_score()}, "
+            
+        lastThrower : DodgeballPlayer = self._throwerList.get(self._throwerList.length() - 1)
+        throwerPrint += f"{lastThrower.get_name()} {lastThrower.get_score()}"
+        
+        print(throwerPrint)
 
     def printDodgers(self):
         """Prints the dodgers to stdout."""
@@ -245,13 +248,16 @@ class DodgeballManager:
             print("Empty")
             return
 
-        dodgers = []
-
-        for i in range(self._dodgerList.length()):
+        dodgerPrint = ""
+        
+        for i in range(self._dodgerList.length() - 1):
             dodger: DodgeballPlayer = self._dodgerList.get(i)
-            dodgers.append(f"{dodger.get_name()} {dodger.get_score()}")
-
-        print(", ".join(dodgers))
+            dodgerPrint += f"{dodger.get_name()} {dodger.get_score()}, "
+            
+        lastDodger : DodgeballPlayer = self._dodgerList.get(self._dodgerList.length() - 1)
+        dodgerPrint += f"{lastDodger.get_name()} {lastDodger.get_score()}"
+        
+        print(dodgerPrint)
 
     def printBench(self):
         """Prints the benched players to stdout."""
@@ -260,13 +266,16 @@ class DodgeballManager:
             print("Empty")
             return
 
-        benched = []
-
-        for i in range(self._benchList.length()):
+        benchPrint = ""
+        
+        for i in range(self._benchList.length() - 1):
             benchy: DodgeballPlayer = self._benchList.get(i)
-            benched.append(f"{benchy.get_name()} {benchy.get_score()}")
-
-        print(", ".join(benched))
+            benchPrint += f"{benchy.get_name()} {benchy.get_score()}, "
+            
+        lastBenchy : DodgeballPlayer = self._benchList.get(self._benchList.length() - 1)
+        benchPrint += f"{lastBenchy.get_name()} {lastBenchy.get_score()}"
+        
+        print(benchPrint)
 
     ##########################
     #    Complex Printing    #
