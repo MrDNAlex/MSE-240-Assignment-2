@@ -24,12 +24,18 @@ def exp1_arraylist_sort():
     SIZE = 5000
     STEP = SIZE // 20 # 20 evenly sampled sizes
 
+     # Initialize Lists to store plotting data
+    steps = []
+    timesSort = []
+
     # print header
     print(f"n|Sort Time (ms)")
     
     # create arrays of size n
     for n in range(0, SIZE, STEP):
 
+        steps.append(n)
+        
         # create random array list of size n
         a = ArrayList()
         for i in range(n):
@@ -48,7 +54,18 @@ def exp1_arraylist_sort():
         # print out recorded time in ms
         d_time_s = end_time_s - start_time_s
         d_time_ms = d_time_s * 1000
+        timesSort.append(d_time_ms)
         print(f"{n}|{d_time_ms}")
+        
+    plt.figure(figsize=(16, 10))
+    plt.plot(steps, timesSort, 'o-', label="ArrayList Sort")
+    plt.xlabel("ArrayList Size")
+    plt.ylabel("Time (ms)")
+    plt.title("Count Accessors Time vs ArrayList Size N")
+    plt.legend()
+    plt.grid(True)
+    plt.savefig("EXP1_ArrayList.png")
+    #plt.show()
          
          
 # experiment with DodgeballManager "isThrower" method
@@ -93,6 +110,7 @@ def exp2_dm_boolAccessors():
         d_time_ms = d_time_s * 1000
         timesDodger.append(d_time_ms)
 
+    plt.figure(figsize=(16, 10))
     plt.plot(steps, timesThrower, 'o-', label="isThrower")
     plt.plot(steps, timesDodger, 'o-', label="isActiveDodger")
     plt.xlabel("ArrayList Size")
@@ -100,7 +118,8 @@ def exp2_dm_boolAccessors():
     plt.title("Boolean Accessor Time vs ArrayList Size N")
     plt.legend()
     plt.grid(True)
-    plt.show()
+    plt.savefig("EXP2.png")
+    #plt.show()
     
 def exp3_dm_countAccessors():
     SIZE = 10000
@@ -144,6 +163,7 @@ def exp3_dm_countAccessors():
         
         timesnBenched.append(d_time_ms)
 
+    plt.figure(figsize=(16, 10))
     plt.plot(steps, timesnActive, 'o-', label="nActiveDodgers")
     plt.plot(steps, timesnBenched, 'o-', label="nBenchedPlayers")
     plt.xlabel("ArrayList Size")
@@ -151,11 +171,12 @@ def exp3_dm_countAccessors():
     plt.title("Count Accessors Time vs ArrayList Size N")
     plt.legend()
     plt.grid(True)
-    plt.show()
+    plt.savefig("EXP3.png")
+    #plt.show()
 
     
 def exp4_dm_mainLogic():
-    SIZE = 1000000
+    SIZE = 100000
     STEP = SIZE // 100 # 100 samples
     
     # Initialize Lists to store plotting data
@@ -205,6 +226,7 @@ def exp4_dm_mainLogic():
         timesCatch.append(d_time_ms)
         print(f"{i}|{d_time_ms}")
 
+    plt.figure(figsize=(16, 10))
     plt.plot(steps, timesHit, 'o-', label="Hit")
     plt.plot(steps, timesDodge, 'o-', label="Dodge")
     plt.plot(steps, timesCatch, 'o-', label="CatchBall")
@@ -213,7 +235,8 @@ def exp4_dm_mainLogic():
     plt.title("Main Logic Time vs ArrayList Size N")
     plt.legend()
     plt.grid(True)
-    plt.show()
+    plt.savefig("EXP4_10x.png")
+    #plt.show()
     
 def exp5_dm_mainPrinting():
     SIZE = 10000
@@ -266,6 +289,7 @@ def exp5_dm_mainPrinting():
         timesBenchys.append(d_time_ms)
         print(f"{i}|{d_time_ms}")
 
+    plt.figure(figsize=(16, 10))
     plt.plot(steps, timesDodgers, 'o-', label="printDodgers")
     plt.plot(steps, timesThrowers, 'o-', label="printThrowers")
     plt.plot(steps, timesBenchys, 'o-', label="printBench")
@@ -274,7 +298,8 @@ def exp5_dm_mainPrinting():
     plt.title("Main Printing Time vs ArrayList Size N")
     plt.legend()
     plt.grid(True)
-    plt.show()
+    plt.savefig("EXP5.png")
+    #plt.show()
     
 def exp6_dm_complexPrinting():
     SIZE = 1000
@@ -325,7 +350,7 @@ def exp6_dm_complexPrinting():
         timesSorted.append(d_time_ms)
         print(f"{i}|{d_time_ms}")
         
-
+    plt.figure(figsize=(16, 10))
     plt.plot(steps, timesMVP, 'o-', label="printMVP")
     plt.plot(steps, timesSorted, 'o-', label="printSortedScores")
     plt.xlabel("ArrayList Size")
@@ -333,15 +358,16 @@ def exp6_dm_complexPrinting():
     plt.title("Complex Printing Time vs ArrayList Size N")
     plt.legend()
     plt.grid(True)
-    plt.show()
+    plt.savefig("EXP6.png")
+    #plt.show()
 
 if __name__ == "__main__":
     # call experiments here
     # comment out when done
 
-    #exp1_arraylist_sort()
+    exp1_arraylist_sort()
     #exp2_dm_boolAccessors()
     #exp3_dm_countAccessors()
     #exp4_dm_mainLogic()
     #exp5_dm_mainPrinting()
-    exp6_dm_complexPrinting()
+    #exp6_dm_complexPrinting()
