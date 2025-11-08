@@ -238,9 +238,10 @@ class LinkedList:
     ):
         """Recursive Private Helper function for Quicksort.
 
-        head : the head ListNode to quick sort
+        head : The head ListNode to quick sort
 
-        key :
+        map_to_key: an optional mapping function from the stored
+          object type to the key to sort by with.
 
         Returns:
           head - head of the quicksort
@@ -298,7 +299,15 @@ class LinkedList:
             return self._combine_lists(self._combine_lists(less, equal), greater)
 
     def _add_to_sub_list(self, head_and_tail: (ListNode, ListNode), node: ListNode):
-        """"""
+        """Add a Node to a the passed sublist
+        
+        head_and_tail : The sublists head and tail ListNode stored in a tuple
+        
+        node : The ListNode to add to the sublist
+        
+        Returns:
+            tuple with the new Head and Tail ListNodes
+        """
         head, tail = head_and_tail
         node.next = None
         if head is None:
@@ -311,6 +320,15 @@ class LinkedList:
         return head, tail
 
     def _combine_lists(self, A: (ListNode, ListNode), B: (ListNode, ListNode)):
+        """Combines 2 sublists together by connecting the Tail and Head node together
+        
+        A : First Sublist to combine
+        
+        B : Second Sublist to combine
+        
+        Returns :
+            tuple with the new Head and Tail ListNodes
+        """
 
         A_head, A_tail = A
         B_head, B_tail = B
