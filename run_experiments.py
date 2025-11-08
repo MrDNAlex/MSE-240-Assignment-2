@@ -153,6 +153,67 @@ def exp3_dm_countAccessors():
     plt.grid(True)
     plt.show()
 
+    
+def exp4_dm_mainLogic():
+    SIZE = 1000000
+    STEP = SIZE // 100 # 100 samples
+    
+    # Initialize Lists to store plotting data
+    steps = []
+    timesDodge = []
+    timesCatch = []
+    timesHit = []
+
+    # make a thrower list
+    thrower_list = []
+    dodger_list = []
+    for i in range(0,SIZE):
+        thrower_list.append(str(i))
+        dodger_list.append(str(i))
+
+    # test time for every 10 indices
+    #print the header
+    print("Index|MainLogic Time (ms)")
+    for i in range(1,SIZE, STEP):
+        dm = DodgeballManager(thrower_list, dodger_list)
+        steps.append(i)
+        
+        start_time_s = time.time()
+        dm.dodge(str(i), str(i))
+        end_time_s = time.time()
+        d_time_s = end_time_s - start_time_s
+        d_time_ms = d_time_s * 1000
+        
+        timesDodge.append(d_time_ms)
+        print(f"{i}|{d_time_ms}")
+        
+        start_time_s = time.time()
+        dm.hit(str(i), str(i))
+        end_time_s = time.time()
+        d_time_s = end_time_s - start_time_s
+        d_time_ms = d_time_s * 1000
+        
+        timesHit.append(d_time_ms)
+        print(f"{i}|{d_time_ms}")
+        
+        start_time_s = time.time()
+        dm.catchBall(str(i), str(i-1), str(i))
+        end_time_s = time.time()
+        d_time_s = end_time_s - start_time_s
+        d_time_ms = d_time_s * 1000
+        
+        timesCatch.append(d_time_ms)
+        print(f"{i}|{d_time_ms}")
+
+    plt.plot(steps, timesHit, 'o-', label="Hit")
+    plt.plot(steps, timesDodge, 'o-', label="Dodge")
+    plt.plot(steps, timesCatch, 'o-', label="CatchBall")
+    plt.xlabel("ArrayList Size")
+    plt.ylabel("Time (ms)")
+    plt.title("Main Logic Time vs ArrayList Size N")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
 
 if __name__ == "__main__":
     # call experiments here
@@ -160,4 +221,5 @@ if __name__ == "__main__":
 
     #exp1_arraylist_sort()
     #exp2_dm_boolAccessors()
-    exp3_dm_countAccessors()
+    #exp3_dm_countAccessors()
+    exp4_dm_mainLogic()
